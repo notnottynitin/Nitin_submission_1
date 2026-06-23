@@ -17,6 +17,11 @@ from context_store import ContextStore
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
+app = FastAPI(
+    title="Nitin Merchant AI",
+    version="1.0.0"
+)
+
 @app.get("/")
 async def home():
     return {
@@ -25,6 +30,7 @@ async def home():
         "health": "/v1/healthz",
         "metadata": "/v1/metadata"
     }
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
